@@ -1,0 +1,4 @@
+packages:
+  - artifacts/supportflow
+  - artifacts/api-server
+  - lib/*

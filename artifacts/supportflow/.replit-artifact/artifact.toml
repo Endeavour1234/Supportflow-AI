@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/supportflow/"
+title = "SupportFlow AI"
+description = "SupportFlow AI turns messy customer issues into clear next actions. A Customer Success professional pastes an unstructured customer message and receives a structured, human-reviewable workflow: issue snapshot, priority reasoning, known facts, missing information, an interactive action checklist, escalation guidance, a drafted customer response, follow-up recommendation, and customer opportunity signals. Portfolio/learning project demonstrating AI-assisted customer operations."
+version = "1.0.0"
+id = "artifacts/supportflow"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/supportflow/" ]
+localPort = 25588
+
+[services.development]
+run = "pnpm --filter @workspace/supportflow run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/supportflow", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/supportflow/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25588"
+BASE_PATH = "/supportflow/"
